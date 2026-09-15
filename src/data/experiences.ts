@@ -20,7 +20,7 @@ export const experiences: ExperienceItem[] = [
     status: "done",
   },
   {
-    company: "Computer Store Antananarivo",
+    company: "Computer Store Fianarantsoa",
     role: "Stagiaire développeur FullStack",
     period: "Sep – Nov 2023",
     description:
