@@ -72,7 +72,7 @@ export const projects: ProjectItem[] = [
     title: "Mon Portfolio",
     description: "Ce site : portfolio personnel minimaliste au style terminal.",
     stack: ["React", "Tailwind CSS"],
-    demo: "https://routsgg.me",
+    demo: "https://noobieram.github.io",
     image: "/images/project/portfolio.webp",
   },
 ];

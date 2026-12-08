@@ -98,7 +98,7 @@ export function Contact() {
                       <Globe size={12} className="shrink-0 text-accent" />
                       <span className="font-bold text-accent">Site:</span>
                       <a href={profile.site} target="_blank" rel="noreferrer" className="text-text hover:text-accent transition-colors">
-                        routsgg.me
+                        noobieram.github.io
                       </a>
                     </p>
                     <p className="flex items-center gap-2">

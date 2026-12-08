@@ -2,7 +2,7 @@
 
 Portfolio minimaliste « dev terminal » — React 19 + Vite + Tailwind CSS v4.
 
-Déployé sur **https://routsgg.me** via GitHub Pages (branche `gh-pages`, `CNAME`).
+Déployé sur **https://noobieram.github.io** via GitHub Pages (branche `gh-pages`, repo `NOOBIERAM.github.io`).
 
 ## Stack
 
@@ -28,21 +28,20 @@ npm run preview  # preview du build
 
 ## Déploiement GitHub Pages
 
-Le fichier `CNAME` (routsgg.me) est copié automatiquement :
+Le repo doit être nommé `NOOBIERAM.github.io` pour être servi à la racine.
 
 ```bash
-npm run deploy   # predeploy -> build + cp CNAME, puis gh-pages -d dist
+npm run deploy   # predeploy -> build, puis gh-pages -d dist
 ```
 
 Ou manuellement :
 
 ```bash
 npm run build
-cp CNAME dist/CNAME
 npx gh-pages -d dist
 ```
 
-Configurer le repo GitHub : Settings > Pages > Source: branche `gh-pages` / root.
+Configurer le repo GitHub : Settings > Pages > Source: branche `gh-pages` / root, et laisser le champ « Custom domain » vide.
 
 ## Structure
 
