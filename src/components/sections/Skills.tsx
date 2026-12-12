@@ -40,7 +40,7 @@ function countNodes(nodes: SkillNode[]): number {
 
 function isMonoLogo(url?: string) {
   if (!url) return false;
-  return url.includes("/ios") || url.includes("glyph-neue") || url.includes("prisma-orm") || url.includes("sequelize");
+  return url.includes("/ios") || url.includes("glyph-neue") || url.includes("prisma-orm") || url.includes("sequelize") || url.includes("nextjs");
 }
 
 function TechIcon({ logo, size = "h-4 w-4" }: { logo?: string; size?: string }) {

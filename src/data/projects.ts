@@ -2,6 +2,14 @@ import type { ProjectItem } from "../types";
 
 export const projects: ProjectItem[] = [
   {
+    id: 10,
+    title: "Infrastructure Cloud AWS",
+    description:
+      "Déploiement et administration d'une infrastructure Cloud AWS : instance EC2 sous Ubuntu, accès SSH sécurisés, Nginx pour héberger plusieurs applications web, gestion du réseau (Security Groups, HTTP/HTTPS), noms de domaine, DNS et certificats SSL/TLS.",
+    stack: ["AWS EC2", "Ubuntu", "Nginx", "SSH", "Security Groups", "DNS", "SSL/TLS"],
+    image: "/images/project/aws.webp",
+  },
+  {
     id: 1,
     title: "Aquasense",
     description:
@@ -35,13 +43,6 @@ export const projects: ProjectItem[] = [
     demo: "https://noobieram.github.io/FF_TopUp/",
     github: "https://github.com/NOOBIERAM/FF_TopUp",
     image: "/images/project/ff_topup.webp",
-  },
-  {
-    id: 5,
-    title: "ENI Connect",
-    description: "Application de messagerie sécurisée pour les étudiants et le personnel de l'ENI.",
-    stack: ["React", "Tailwind CSS"],
-    image: "/images/project/eni_mail.webp",
   },
   {
     id: 6,

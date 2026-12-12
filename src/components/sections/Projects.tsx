@@ -1,7 +1,10 @@
-import { ArrowUpRight, ExternalLink, Github } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight, ExternalLink, Github, Eye } from "lucide-react";
 import { SectionTitle } from "../ui/SectionTitle";
+import { Modal } from "../ui/Modal";
 import { projects } from "../../data/projects";
 import { useReveal } from "../../hooks/useReveal";
+import type { ProjectItem } from "../../types";
 
 const cornerBtn =
   "group/btn pointer-events-auto inline-flex h-8 items-center justify-center overflow-hidden rounded-lg border border-border bg-bg-second/95 px-2 text-text shadow-lg backdrop-blur-sm transition-colors hover:border-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
@@ -10,21 +13,21 @@ const cornerLabel =
 
 export function Projects() {
   const { ref, visible } = useReveal();
+  const [selected, setSelected] = useState<ProjectItem | null>(null);
 
   return (
-    <section
-      id="projets"
-      ref={ref as React.RefObject<HTMLElement>}
-      className={`mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-20 sm:py-24 transition-all duration-700 ${
-        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
-      }`}
-    >
-      <SectionTitle>PROJETS</SectionTitle>
+    <>
+      <section
+        id="projets"
+        ref={ref as React.RefObject<HTMLElement>}
+        className={`mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-20 sm:py-24 transition-all duration-700 ${
+          visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
+        }`}
+      >
+        <SectionTitle>PROJETS</SectionTitle>
 
-      <div className="mt-12 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map((p, i) => {
-          const primary = p.demo ?? p.github;
-          return (
+        <div className="mt-12 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          {projects.map((p, i) => (
             <article
               key={p.id}
               className={`group/card flex flex-col transition-all duration-500 ${
@@ -55,8 +58,20 @@ export function Projects() {
                   }}
                 />
 
+                <button
+                  type="button"
+                  onClick={() => setSelected(p)}
+                  aria-label={`Voir les détails de ${p.title}`}
+                  className="absolute inset-0 z-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+                />
+
+                <span className="pointer-events-none absolute left-4 top-4 z-10 inline-flex translate-y-1 items-center gap-1.5 rounded-lg border border-border bg-bg-second/95 px-2 py-1 font-mono text-[11px] text-text opacity-0 shadow-lg backdrop-blur-sm transition-all duration-300 group-hover/img:translate-y-0 group-hover/img:opacity-100">
+                  <Eye size={12} className="shrink-0" />
+                  Détails
+                </span>
+
                 {(p.demo || p.github) && (
-                  <div className="pointer-events-none absolute bottom-4 right-4 flex items-center gap-2 opacity-100 translate-y-0 transition-all duration-500 ease-out sm:translate-y-3 sm:opacity-0 sm:group-hover/img:translate-y-0 sm:group-hover/img:opacity-100">
+                  <div className="pointer-events-none absolute bottom-4 right-4 z-10 flex items-center gap-2 opacity-100 translate-y-0 transition-all duration-500 ease-out sm:translate-y-3 sm:opacity-0 sm:group-hover/img:translate-y-0 sm:group-hover/img:opacity-100">
                     {p.demo && (
                       <a
                         href={p.demo}
@@ -86,11 +101,10 @@ export function Projects() {
               </div>
 
               <div className="mt-4 flex flex-1 flex-col">
-                <a
-                  href={primary}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-start justify-between gap-3 focus-visible:outline-none"
+                <button
+                  type="button"
+                  onClick={() => setSelected(p)}
+                  className="flex items-start justify-between gap-3 text-left focus-visible:outline-none"
                 >
                   <h3 className="text-sm font-medium text-text transition-colors group-hover/card:text-accent">
                     {p.title}
@@ -99,7 +113,7 @@ export function Projects() {
                     size={15}
                     className="mt-0.5 shrink-0 text-text-muted transition-all duration-300 group-hover/card:-translate-y-px group-hover/card:translate-x-px group-hover/card:text-accent"
                   />
-                </a>
+                </button>
 
                 <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-text-muted">
                   {p.description}
@@ -110,9 +124,67 @@ export function Projects() {
                 </p>
               </div>
             </article>
-          );
-        })}
-      </div>
-    </section>
+          ))}
+        </div>
+      </section>
+
+      <Modal
+        open={selected !== null}
+        onClose={() => setSelected(null)}
+        title={selected?.title ?? "Détails du projet"}
+      >
+        {selected && (
+          <div className="w-full">
+            <img
+              src={selected.image}
+              alt={selected.title}
+              width={600}
+              height={375}
+              className="mx-auto max-h-[45vh] w-full rounded-lg border border-border bg-bg object-contain"
+            />
+            <h3 className="mt-5 text-lg font-semibold text-text">{selected.title}</h3>
+            <p className="mt-3 text-sm leading-relaxed text-text-muted">{selected.description}</p>
+
+            <div className="mt-4 flex flex-wrap gap-1.5">
+              {selected.stack.map((s) => (
+                <span
+                  key={s}
+                  className="rounded-sm border border-border/70 bg-bg px-1.5 py-0.5 font-mono text-[10px] text-text-muted"
+                >
+                  {s}
+                </span>
+              ))}
+            </div>
+
+            {(selected.demo || selected.github) && (
+              <div className="mt-6 flex flex-wrap gap-3">
+                {selected.demo && (
+                  <a
+                    href={selected.demo}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-lg border border-border bg-bg px-3 py-2 text-xs font-medium text-text transition-colors hover:border-accent/40 hover:text-accent"
+                  >
+                    <ExternalLink size={14} className="shrink-0" />
+                    Voir la démo
+                  </a>
+                )}
+                {selected.github && (
+                  <a
+                    href={selected.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-lg border border-border bg-bg px-3 py-2 text-xs font-medium text-text transition-colors hover:border-accent/40 hover:text-accent"
+                  >
+                    <Github size={14} className="shrink-0" />
+                    Code source
+                  </a>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+      </Modal>
+    </>
   );
 }

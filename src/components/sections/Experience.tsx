@@ -2,7 +2,7 @@ import { SectionTitle } from "../ui/SectionTitle";
 import { experiences } from "../../data/experiences";
 import { educationData } from "../../data/education";
 import { useReveal } from "../../hooks/useReveal";
-import { GraduationCap } from "lucide-react";
+import { GraduationCap, ExternalLink } from "lucide-react";
 
 export function Experience() {
   const { ref, visible } = useReveal();
@@ -21,7 +21,7 @@ export function Experience() {
             {experiences.map((exp) => {
               const current = exp.status === "current";
               return (
-                <article key={exp.company} className="relative">
+                <article key={`${exp.company}-${exp.role}`} className="relative">
                   <span
                     className={`absolute -left-6.25 top-1.5 h-3 w-3 rounded-full border-2 border-bg bg-accent ${
                       current ? "ring-4 ring-accent/15" : ""
@@ -37,18 +37,66 @@ export function Experience() {
                     )}
                   </div>
                   <h3 className="mt-1.5 text-base font-semibold text-text">{exp.company}</h3>
-                  <p className="text-sm text-text-muted">{exp.role}</p>
-                  <p className="mt-2.5 text-sm leading-relaxed text-text-muted">{exp.description}</p>
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    {exp.stack.map((s) => (
-                      <span
-                        key={s}
-                        className="rounded-sm bg-bg-second border border-border/70 px-1.5 py-0.5 font-mono text-[10px] text-text-muted"
-                      >
-                        {s}
-                      </span>
-                    ))}
-                  </div>
+                  {exp.role && <p className="text-sm text-text-muted">{exp.role}</p>}
+                  {exp.description && (
+                    <p className="mt-2.5 text-sm leading-relaxed text-text-muted">{exp.description}</p>
+                  )}
+                  {exp.projects && exp.projects.length > 0 ? (
+                    <div className="mt-3 space-y-3">
+                      {exp.projects.map((pr) => (
+                        <div key={pr.title} className="border-l-2 border-accent/40 pl-4">
+                          <h4 className="text-sm font-semibold text-text">{pr.title}</h4>
+                          {pr.role && <p className="text-sm text-text-muted">{pr.role}</p>}
+                          <p className="mt-1 text-sm leading-relaxed text-text-muted">{pr.description}</p>
+                          {pr.site && (
+                            <a
+                              href={pr.site}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="mt-2 inline-flex items-center gap-1.5 font-mono text-[11px] text-accent transition-colors hover:text-accent/80"
+                            >
+                              <ExternalLink size={12} className="shrink-0" />
+                              Voir le site
+                            </a>
+                          )}
+                          <div className="mt-2 flex flex-wrap gap-1.5">
+                            {pr.stack.map((s) => (
+                              <span
+                                key={s}
+                                className="rounded-sm bg-bg-second border border-border/70 px-1.5 py-0.5 font-mono text-[10px] text-text-muted"
+                              >
+                                {s}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <>
+                      {exp.site && (
+                        <a
+                          href={exp.site}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="mt-3 inline-flex items-center gap-1.5 font-mono text-[11px] text-accent transition-colors hover:text-accent/80"
+                        >
+                          <ExternalLink size={12} className="shrink-0" />
+                          Voir le site
+                        </a>
+                      )}
+                      <div className="mt-3 flex flex-wrap gap-1.5">
+                        {exp.stack.map((s) => (
+                          <span
+                            key={s}
+                            className="rounded-sm bg-bg-second border border-border/70 px-1.5 py-0.5 font-mono text-[10px] text-text-muted"
+                          >
+                            {s}
+                          </span>
+                        ))}
+                      </div>
+                    </>
+                  )}
                 </article>
               );
             })}
@@ -60,11 +108,12 @@ export function Experience() {
           <SectionTitle>ÉDUCATION</SectionTitle>
           <div className="mt-10 relative pl-6 border-l border-border space-y-8 ">
             {educationData.map((ed) => (
-              <article key={ed.period} className="relative">
+                <article key={ed.degree} className="relative">
                 <span
                   className="absolute -left-6.25 top-1.5 h-3 w-3 rounded-full bg-accent border-2 border-bg"
                   aria-hidden="true"
                 />
+                <div className={ed.highlight ? "rounded-sm border-l-3 border-accent bg-accent/10 px-3 py-2" : ""}>
                 <p className="font-mono text-xs text-accent">
                   {ed.period}
                   {ed.status === "current" && <span className="text-text-muted"> — en cours</span>}
@@ -75,9 +124,10 @@ export function Experience() {
                 {ed.diplome && (
                   <p className="mt-3 inline-flex items-center gap-1.5  border-l-3 border-accent bg-accent/10 rounded-sm px-2 py-1 font-mono text-[11px] ">
                     <GraduationCap size={12} className="shrink-0" />
-                    Obtenu en {ed.diplome.period} · {ed.diplome.honors}
+                    {ed.diplome.period} · {ed.diplome.name} · {ed.diplome.honors}
                   </p>
                 )}
+                </div>
               </article>
             ))}
           </div>

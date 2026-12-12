@@ -27,11 +27,20 @@ export type EducationItem = {
   school: string;
   specialty: string;
   status: "current" | "done";
+  highlight?: boolean;
   diplome?: null | {
     name: string;
     honors: string;
     period: string;
   };
+};
+
+export type ExperienceProject = {
+  title: string;
+  role?: string;
+  description: string;
+  stack: string[];
+  site?: string;
 };
 
 export type ExperienceItem = {
@@ -41,6 +50,8 @@ export type ExperienceItem = {
   description: string;
   stack: string[];
   status: "current" | "done";
+  site?: string;
+  projects?: ExperienceProject[];
 };
 
 export type SkillCategory = {

@@ -22,4 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-AGENTS.md   
+AGENTS.md
+
+# CV source (not committed)
+new_cv/
