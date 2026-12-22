@@ -2,7 +2,7 @@ import type { SkillCategory, SkillNode, FreeSkillGroup } from "../types";
 
 export const skills: SkillCategory[] = [
   {
-    title: "Langages",
+    title: "Languages",
     icon: "Code2",
     items: [
       { name: "JavaScript", logo: "https://img.icons8.com/color/48/javascript--v1.png" },
@@ -17,7 +17,7 @@ export const skills: SkillCategory[] = [
     ],
   },
   {
-    title: "Frameworks & Bibliothèques",
+    title: "Frameworks & Libraries",
     icon: "Brackets",
     items: [
       { name: "React", logo: "https://img.icons8.com/color/48/react-native.png" },
@@ -35,7 +35,7 @@ export const skills: SkillCategory[] = [
     ],
   },
   {
-    title: "Développement mobile",
+    title: "Mobile Development",
     icon: "Smartphone",
     items: [
       { name: "React Native", logo: "https://img.icons8.com/color/48/react-native.png" },
@@ -44,7 +44,7 @@ export const skills: SkillCategory[] = [
     ],
   },
   {
-    title: "Bases de données",
+    title: "Databases",
     icon: "Database",
     items: [
       { name: "PostgreSQL", logo: "https://img.icons8.com/color/48/postgreesql.png" },
@@ -55,7 +55,7 @@ export const skills: SkillCategory[] = [
     ],
   },
   {
-    title: "Outils",
+    title: "Tools",
     icon: "Settings2",
     items: [
       { name: "Git", logo: "https://img.icons8.com/color/48/git.png" },
@@ -81,7 +81,7 @@ export const skills: SkillCategory[] = [
     ],
   },
   {
-    title: "Modélisation & Méthodologie",
+    title: "Modelling & Methodology",
     icon: "Workflow",
     items: [
       { name: "UML" },

@@ -89,6 +89,7 @@ export type ProjectItem = {
   id: number;
   title: string;
   description: string;
+  contribution: string;
   stack: string[];
   demo?: string;
   github?: string;

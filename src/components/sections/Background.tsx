@@ -1,0 +1,194 @@
+import { ExternalLink } from "lucide-react";
+import { experiences } from "../../data/experiences";
+import { educationData } from "../../data/education";
+import { skills } from "../../data/skills";
+import { certifications } from "../../data/certifications";
+import { qualities } from "../../data/qualities";
+import { useReveal } from "../../hooks/useReveal";
+
+function StackList({ items }: { items: string[] }) {
+  return (
+    <p className="mt-3 text-[0.6875rem] leading-relaxed tracking-[0.08em] text-muted uppercase">
+      {items.join(" / ")}
+    </p>
+  );
+}
+
+export function Background() {
+  const { ref, visible } = useReveal();
+
+  return (
+    <section
+      id="background"
+      ref={ref as React.RefObject<HTMLElement>}
+      className={`section-space pt-0 ${visible ? "is-visible" : ""}`}
+    >
+      <div className="container-ed">
+        <div className="rule" />
+        <div className="pt-8 sm:pt-12">
+          <div className="reveal flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="eyebrow">(Background)</p>
+              <h2 className="mt-4 text-[clamp(2.2rem,4.5vw,4rem)] font-bold leading-[0.95] tracking-[-0.05em]">
+                Experience &amp; Toolkit.
+              </h2>
+            </div>
+            <p className="max-w-[22rem] text-sm leading-relaxed text-muted">
+              A concise view of the teams, studies and tools behind the work.
+            </p>
+          </div>
+
+          <div className="reveal mt-14 grid gap-14 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-8">
+              <h3 className="eyebrow">Experience</h3>
+              <div className="mt-5 border-t border-line">
+                {experiences.map((exp) => (
+                  <article
+                    key={`${exp.company}-${exp.period}`}
+                    className="grid gap-3 border-b border-line py-7 sm:grid-cols-[9rem_1fr] sm:gap-6"
+                  >
+                    <div>
+                      <p className="text-xs font-medium tracking-[0.02em] text-muted">
+                        {exp.period}
+                      </p>
+                      {exp.status === "current" && (
+                        <span className="mt-2 inline-flex items-center gap-1.5 text-[0.625rem] font-medium uppercase tracking-[0.14em] text-accent">
+                          <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+                          Now
+                        </span>
+                      )}
+                    </div>
+
+                    <div>
+                      <h4 className="text-lg font-semibold tracking-[-0.02em] text-ink">
+                        {exp.company}
+                      </h4>
+                      {exp.role && (
+                        <p className="mt-0.5 text-sm text-muted">{exp.role}</p>
+                      )}
+                      {exp.description && (
+                        <p className="mt-3 max-w-[42rem] text-[0.9375rem] leading-[1.6] text-ink/75">
+                          {exp.description}
+                        </p>
+                      )}
+
+                      {exp.projects && exp.projects.length > 0 ? (
+                        <div className="mt-5 space-y-5">
+                          {exp.projects.map((project) => (
+                            <div key={project.title} className="border-l border-line-strong pl-4">
+                              <h5 className="text-sm font-semibold text-ink">{project.title}</h5>
+                              {project.role && (
+                                <p className="mt-0.5 text-xs text-muted">{project.role}</p>
+                              )}
+                              <p className="mt-2 max-w-[40rem] text-sm leading-[1.6] text-ink/70">
+                                {project.description}
+                              </p>
+                              {project.site && (
+                                <a
+                                  href={project.site}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="project-link mt-3"
+                                >
+                                  View project
+                                  <ExternalLink size={12} aria-hidden="true" />
+                                </a>
+                              )}
+                              <StackList items={project.stack} />
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <StackList items={exp.stack} />
+                      )}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            <aside className="space-y-12 lg:col-span-4">
+              <div>
+                <h3 className="eyebrow">Education</h3>
+                <div className="mt-5 border-t border-line">
+                  {educationData.map((ed) => (
+                    <article key={`${ed.degree}-${ed.period}`} className="border-b border-line py-5">
+                      <p className="text-xs font-medium text-muted">{ed.period}</p>
+                      <h4 className="mt-2 text-base font-semibold leading-snug tracking-[-0.02em] text-ink">
+                        {ed.degree}
+                      </h4>
+                      <p className="mt-1 text-sm leading-relaxed text-muted">{ed.school}</p>
+                      <p className="mt-1 text-sm text-muted">{ed.specialty}</p>
+                    </article>
+                  ))}
+                </div>
+              </div>
+
+              {certifications.map((cert) => (
+                <div key={cert.verifyUrl}>
+                  <h3 className="eyebrow">Certification</h3>
+                  <div className="mt-5 border-t border-line pt-5">
+                    <img
+                      src={cert.image}
+                      alt={`${cert.title} certificate`}
+                      width={260}
+                      height={180}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full rounded-[8px] border border-line object-cover"
+                    />
+                    <h4 className="mt-4 text-base font-semibold tracking-[-0.02em] text-ink">
+                      {cert.title}
+                    </h4>
+                    <p className="mt-1 text-sm text-muted">
+                      {cert.issuer} — {cert.date}
+                    </p>
+                    <a
+                      href={cert.verifyUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="project-link mt-4"
+                    >
+                      Verify certificate
+                      <ExternalLink size={12} aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </aside>
+          </div>
+
+          <div className="reveal mt-16 border-t border-line pt-8">
+            <h3 className="eyebrow">Toolkit</h3>
+            <div className="mt-5">
+              {skills.map((category) => (
+                <div
+                  key={category.title}
+                  className="grid gap-2 border-b border-line py-4 sm:grid-cols-[12rem_1fr] sm:gap-8"
+                >
+                  <h4 className="text-xs font-medium uppercase tracking-[0.12em] text-ink">
+                    {category.title}
+                  </h4>
+                  <p className="text-sm leading-relaxed text-muted">
+                    {category.items.map((item) => item.name).join(" · ")}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-muted">
+              {qualities.map((quality, index) => (
+                <span key={quality.label} className="inline-flex items-center gap-3">
+                  {index > 0 && (
+                    <span className="h-1 w-1 rounded-full bg-line-strong" aria-hidden="true" />
+                  )}
+                  {quality.label}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

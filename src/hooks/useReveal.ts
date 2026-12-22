@@ -17,7 +17,7 @@ export function useReveal() {
           obs.disconnect();
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0, rootMargin: "0px 0px -12% 0px" }
     );
     obs.observe(ref.current);
     return () => obs.disconnect();

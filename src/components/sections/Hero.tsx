@@ -1,103 +1,86 @@
-import { Download, Mail, Github, Linkedin, Zap, MessageCircle } from "lucide-react";
+import type { CSSProperties } from "react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { profile } from "../../data/profile";
-import { Badge } from "../ui/Badge";
-import { useReveal } from "../../hooks/useReveal";
+
+const delay = (ms: number) => ({ "--rise-delay": `${ms}ms` }) as CSSProperties;
+
+const COLUMNS = [
+  {
+    label: "Introduction",
+    text: "Rotsiniaina Ramanantsoa is a software engineer passionate about building useful and reliable digital products.",
+  },
+  {
+    label: "How I work",
+    text: "I focus on understanding problems, designing clear solutions and building maintainable applications.",
+  },
+  {
+    label: "What I care about",
+    text: "Software quality, thoughtful architecture, performance and the integration of AI into modern development.",
+  },
+];
 
 export function Hero() {
-  const { ref, visible } = useReveal();
   return (
-    <section
-      id="accueil"
-      ref={ref as React.RefObject<HTMLDivElement>}
-      className={`mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32 transition-all duration-700 ${
-        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
-      }`}
-    >
-      <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] items-center">
-        <div className="order-2 lg:order-1">
-          <p className="font-mono text-sm text-accent mb-3">{profile.greeting}</p>
-          <h1 className="text-[clamp(32px,6vw,56px)] font-extrabold tracking-tight leading-none text-text">
-            Je suis <span className="text-accent">{profile.nameShort}</span>
-          </h1>
-          <p className="mt-3 text-[clamp(16px,2.2vw,20px)] font-medium text-text-muted">{profile.title}</p>
-          <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-text-muted">{profile.slogan}</p>
-
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Badge variant="accent">
-              <Zap size={14} className="mr-1.5" /> Disponible
-            </Badge>
-            <span className="text-xs text-text-muted font-mono">— ouvert aux opportunités</span>
-          </div>
-
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href={profile.cv}
-              download
-              className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-white hover:bg-accent-light transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg cursor-pointer"
-            >
-              <Download size={16} /> Télécharger le CV
-            </a>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-lg border border-border bg-bg-second px-6 py-3 text-sm font-semibold text-text hover:border-accent/30 hover:text-accent transition-colors focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
-            >
-              <Mail size={16} /> Me contacter
-            </a>
-          </div>
-
-          <div className="mt-8 flex items-center gap-3">
-            <a
-              href={profile.github}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-bg-second text-text-muted hover:text-text hover:border-accent/30 transition-colors focus-visible:ring-2 focus-visible:ring-accent"
-            >
-              <Github size={18} />
-            </a>
-            <a
-              href={profile.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-bg-second text-text-muted hover:text-text hover:border-accent/30 transition-colors focus-visible:ring-2 focus-visible:ring-accent"
-            >
-              <Linkedin size={18} />
-            </a>
-            <a
-              href={profile.whatsapp}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="WhatsApp"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-bg-second text-text-muted hover:text-text hover:border-accent/30 transition-colors focus-visible:ring-2 focus-visible:ring-accent"
-            >
-              <MessageCircle size={18} />
-            </a>
-          </div>
+    <section id="accueil" className="relative pt-10 pb-16 sm:pt-16 lg:pt-20 lg:pb-24">
+      <div className="container-ed">
+        <div
+          className="hero-rise flex flex-wrap items-center justify-between gap-3 text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-muted"
+          style={delay(0)}
+        >
+          <span>Software Engineer</span>
+          <span>Fianarantsoa, Madagascar — Remote</span>
         </div>
 
-        <div className="order-1 lg:order-2 flex justify-center lg:justify-end">
-          <div className="relative">
-            {/* cercle en arrière-plan — halo visible derrière l'image */}
-            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[96%] w-[96%] rounded-full bg-accent/10 border border-accent/15" aria-hidden="true" />
-            <div className="absolute inset-0 rounded-full bg-accent/20 blur-2xl scale-105" aria-hidden="true" />
-            <img
-              src="/images/routs.webp"
-              alt="Portrait de Rotsiniaina RAMANANTSOA"
-              width={320}
-              height={320}
-              loading="eager"
-              decoding="async"
-              fetchPriority="high"
-              className="relative z-10 h-[220px] w-[220px] sm:h-[280px] sm:w-[280px] lg:h-[320px] lg:w-[320px] rounded-full object-cover object-top shadow-xl border border-white/10 bg-bg-second grayscale will-change-transform"
-              onError={(e) => {
-                (e.target as HTMLImageElement).style.display = "none";
-              }}
-            />
-            <div className="absolute -bottom-2 -right-2 z-20 rounded-lg border border-border bg-bg-second px-3 py-1.5 font-mono text-xs text-text-muted shadow">
-              <span className="text-accent">●</span> Antananarivo, MG
+        <h1 className="hero-title mt-10 sm:mt-14 lg:mt-20">
+          <span className="hero-rise block" style={delay(80)}>
+            Turning Hard
+          </span>
+          <span className="hero-rise block" style={delay(160)}>
+            Problems Into
+          </span>
+          <span className="hero-rise block" style={delay(240)}>
+            Simple Software<span className="text-accent">.</span>
+          </span>
+        </h1>
+
+        <div className="mt-12 grid gap-8 border-t border-line pt-8 sm:mt-16 md:grid-cols-3 lg:mt-24 lg:gap-14 lg:pt-10">
+          {COLUMNS.map((column, index) => (
+            <div key={column.label} className="hero-rise" style={delay(360 + index * 90)}>
+              <h2 className="eyebrow">{column.label}</h2>
+              <p className="mt-3 max-w-[19rem] text-[0.9375rem] leading-[1.6] text-ink/85">
+                {column.text}
+              </p>
             </div>
-          </div>
+          ))}
+        </div>
+
+        <div
+          className="hero-rise mt-12 flex flex-wrap items-center gap-x-8 gap-y-4 sm:mt-16"
+          style={delay(640)}
+        >
+          <a
+            href={profile.cv}
+            download
+            className="group inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-[0.8125rem] font-medium text-white transition-colors hover:bg-ink"
+          >
+            <ArrowDown size={15} aria-hidden="true" />
+            Download CV
+          </a>
+          <a
+            href={`mailto:${profile.email}`}
+            className="group inline-flex items-center gap-2 text-[0.8125rem] font-medium text-ink transition-colors hover:text-accent"
+          >
+            {profile.email}
+            <ArrowUpRight
+              size={15}
+              aria-hidden="true"
+              className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            />
+          </a>
+          <span className="inline-flex items-center gap-2 text-[0.8125rem] text-muted">
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+            Available for freelance &amp; contract work
+          </span>
         </div>
       </div>
     </section>

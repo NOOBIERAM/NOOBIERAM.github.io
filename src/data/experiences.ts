@@ -4,23 +4,23 @@ export const experiences: ExperienceItem[] = [
   {
     company: "Altiora Prest",
     role: "",
-    period: "Août – Déc 2026",
+    period: "Aug – Dec 2026",
     description: "",
     stack: ["Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "pgvector", "Redis", "arq", "Docker", "Microservice", "Gemini API", "pytest", "ruff", "coverage"],
     status: "current",
     projects: [
       {
-        title: "Suivi & évaluation de projets",
-        role: "Développeur Backend",
+        title: "Project Monitoring & Evaluation",
+        role: "Backend Developer",
         description:
-          "Développement d'une application de suivi et d'évaluation de projets : conception du backend, modélisation des données et développement des API.",
+          "Development of an application dedicated to project monitoring and evaluation: backend design, data modelling and REST API development.",
         stack: ["Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "Docker"],
       },
       {
-        title: "TALENTA — Recrutement assisté par IA",
-        role: "Développeur FullStack",
+        title: "TALENTA — AI-Assisted Recruitment",
+        role: "Full-Stack Developer",
         description:
-          "Conception et développement d'une plateforme microservices de recrutement assisté par IA : création d'offres, analyse automatisée des CV, présélection justifiée, suivi des entretiens et génération des documents d'embauche.",
+          "Design and development of a microservices recruitment platform assisted by AI: job offer creation, automated CV analysis, justified pre-selection, interview tracking and generation of hiring documents.",
         stack: ["Python", "FastAPI", "PostgreSQL", "pgvector", "Redis", "arq", "Docker", "Microservice", "Gemini API", "pytest", "ruff", "coverage"],
         site: "https://talenta.altiora-prest.com",
       },
@@ -28,37 +28,37 @@ export const experiences: ExperienceItem[] = [
   },
   {
     company: "ENI — École Nationale d'Informatique",
-    role: "Développeur FullStack",
-    period: "Août – Nov 2025",
+    role: "Full-Stack Developer",
+    period: "Aug – Nov 2025",
     description:
-      "Développement d'une plateforme de messagerie sécurisée pour les étudiants et le personnel de l'ENI. Conception des interfaces et des API, intégration de la recherche et de la gestion des données.",
+      "Development of a secure messaging platform for ENI students and staff. Designed interfaces and APIs, and integrated search and data management.",
     stack: ["React", "FastAPI", "ElasticSearch", "SQLAlchemy", "PostgreSQL"],
     status: "done",
   },
   {
     company: "Douanes Toliara",
-    role: "Stagiaire développeur FullStack",
-    period: "Sept – Déc 2024",
+    role: "Full-Stack Developer Intern",
+    period: "Sep – Dec 2024",
     description:
-      "Développement d'une application de suivi des visites effectuées sur les marchandises importées au port de Toliara. Conception de l'architecture et des données, création d'interfaces utilisateur responsives, gestion du backend et des API, intégration d'une assistance IA pour analyser et extraire des données dans des fichiers PDF et images, gestion de la sécurité et des utilisateurs, notifications intelligentes en temps réel.",
+      "Development of an application to track visits made on goods imported at the Port of Toliara. Architecture and data design, responsive user interfaces, backend and API development, AI assistance to analyse and extract data from PDF and image files, security and user management, and real-time smart notifications.",
     stack: ["React", "Tailwind CSS", "ExpressJs", "Socket.IO", "PostgreSQL", "Sequelize"],
     status: "done",
   },
   {
     company: "Computer Store Fianarantsoa",
-    role: "Stagiaire développeur FullStack",
+    role: "Full-Stack Developer Intern",
     period: "Sep – Nov 2023",
     description:
-      "Développement d'un outil de gestion des stocks de matériel informatique. Conception de l'architecture et réalisation de rapports journaliers des stocks.",
+      "Development of an inventory management tool for computer hardware. Architecture design and daily stock reporting.",
     stack: ["VueJs", "Bootstrap", "ExpressJs", "MySQL", "Sequelize"],
     status: "done",
   },
   {
     company: "Natik Corporation",
-    role: "Développeur FullStack",
-    period: "Déc 2022 – Mai 2023",
+    role: "Full-Stack Developer",
+    period: "Dec 2022 – May 2023",
     description:
-      "Conception et développement d'un outil de gestion des ventes. Développement des fonctionnalités et création d'interfaces interactives.",
+      "Design and development of a sales management tool. Feature development and interactive interface creation.",
     stack: ["Vue", "Bootstrap", "ExpressJs", "MySQL", "Sequelize"],
     status: "done",
   },

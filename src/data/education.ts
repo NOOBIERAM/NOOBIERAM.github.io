@@ -3,15 +3,15 @@ import type { EducationItem } from "../types";
 export const educationData: EducationItem[] = [
   {
     period: "2024 – 2026",
-    degree: "Master professionnel en informatique",
+    degree: "Master's degree in Computer Science",
     school: "ENI — École Nationale d'Informatique, Fianarantsoa",
-    specialty: "Génie Logiciel et Bases de Données",
+    specialty: "Software Engineering & Databases",
     status: "done",
     diplome: null,
   },
   {
-    period: "Mai 2025",
-    degree: "Diplôme de licence",
+    period: "May 2025",
+    degree: "Bachelor's degree",
     school: "ENI — École Nationale d'Informatique, Fianarantsoa",
     specialty: "Mention Bien",
     status: "done",
@@ -20,9 +20,9 @@ export const educationData: EducationItem[] = [
   },
   {
     period: "2021 – 2024",
-    degree: "Licence professionnelle en informatique",
+    degree: "Professional Bachelor's in Computer Science",
     school: "ENI — École Nationale d'Informatique, Fianarantsoa",
-    specialty: "Génie Logiciel et Bases de Données",
+    specialty: "Software Engineering & Databases",
     status: "done",
     diplome: null,
   },

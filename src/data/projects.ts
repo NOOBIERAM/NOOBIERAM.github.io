@@ -3,9 +3,10 @@ import type { ProjectItem } from "../types";
 export const projects: ProjectItem[] = [
   {
     id: 10,
-    title: "Infrastructure Cloud AWS",
+    title: "Cloud Infrastructure — AWS",
     description:
-      "Déploiement et administration d'une infrastructure Cloud AWS : instance EC2 sous Ubuntu, accès SSH sécurisés, Nginx pour héberger plusieurs applications web, gestion du réseau (Security Groups, HTTP/HTTPS), noms de domaine, DNS et certificats SSL/TLS.",
+      "Deployment and administration of an AWS Cloud infrastructure: Ubuntu EC2 instance, secure SSH access, Nginx hosting multiple web applications, networking (Security Groups, HTTP/HTTPS), domain names, DNS and SSL/TLS certificates.",
+    contribution: "Cloud infrastructure deployment & administration",
     stack: ["AWS EC2", "Ubuntu", "Nginx", "SSH", "Security Groups", "DNS", "SSL/TLS"],
     image: "/images/project/aws.webp",
   },
@@ -13,16 +14,18 @@ export const projects: ProjectItem[] = [
     id: 1,
     title: "Aquasense",
     description:
-      "Projet embarqué de mesure du niveau d'eau avec ESP32 et capteur à ultrasons HC-SR04. Mesures filtrées par filtre médian anti-pics, envoyées vers ThingSpeak en Wi-Fi (ESP32) ou GSM/GPRS (SIM800L).",
-    stack: ["Arduino", "API ThingSpeak", "ESP32", "HC-SR04", "SIM800L"],
+      "Embedded water-level measurement project using an ESP32 and HC-SR04 ultrasonic sensor. Readings are cleaned by a median filter to reject spikes and sent to ThingSpeak over Wi-Fi (ESP32) or GSM/GPRS (SIM800L).",
+    contribution: "Embedded firmware & sensor integration",
+    stack: ["Arduino", "ThingSpeak API", "ESP32", "HC-SR04", "SIM800L"],
     github: "https://github.com/NOOBIERAM/Aquasense-Pro---ESP32",
     image: "/images/project/aquasense.webp",
   },
   {
     id: 2,
-    title: "SUDOKU Solver",
+    title: "Sudoku Solver",
     description:
-      "Résolution et génération de Sudoku 9×9 par programmation par contraintes (CSP) : propagation de contraintes, backtracking et solveur Google OR-Tools.",
+      "Resolution and generation of 9×9 Sudoku puzzles through constraint programming (CSP): constraint propagation, backtracking and a Google OR-Tools solver.",
+    contribution: "Constraint solver & interface",
     stack: ["React", "Tailwind CSS", "FastAPI", "Python", "Google OR-Tools"],
     github: "https://github.com/NOOBIERAM/Sudoku_solver",
     image: "/images/project/sudoku.webp",
@@ -30,7 +33,8 @@ export const projects: ProjectItem[] = [
   {
     id: 3,
     title: "Project-IDEA",
-    description: "Générateur d'idées de projets assisté par IA pour les développeurs.",
+    description: "An AI-assisted project idea generator for developers.",
+    contribution: "Full-stack development",
     stack: ["React", "Tailwind CSS", "NestJS", "Prisma", "PostgreSQL", "Mistral AI"],
     demo: "https://noobieram.github.io/project-IDEA-front/",
     image: "/images/project/project_idea.webp",
@@ -38,7 +42,8 @@ export const projects: ProjectItem[] = [
   {
     id: 4,
     title: "Mada TopUp",
-    description: "Plateforme de recharge de diamants pour Free Fire.",
+    description: "A diamond top-up platform for Free Fire.",
+    contribution: "Frontend & Supabase integration",
     stack: ["React", "Tailwind CSS", "Supabase"],
     demo: "https://noobieram.github.io/FF_TopUp/",
     github: "https://github.com/NOOBIERAM/FF_TopUp",
@@ -48,15 +53,17 @@ export const projects: ProjectItem[] = [
     id: 6,
     title: "Kiddo Kids",
     description:
-      "Application éducative pour enfants de 5 à 8 ans, avec jeux interactifs et activités d'apprentissage adaptées.",
+      "Educational application for children aged 5 to 8, with interactive games and tailored learning activities.",
+    contribution: "Application development",
     stack: ["React", "Tailwind CSS"],
     image: "/images/project/kiddo.webp",
   },
   {
     id: 7,
-    title: "Critical Path Method (CPM)",
+    title: "Critical Path Method",
     description:
-      "Calcul automatique du chemin critique et affichage graphique du réseau de tâches et de leurs dépendances.",
+      "Automatic critical-path calculation and graphical display of the task network and its dependencies.",
+    contribution: "Algorithm & visualization",
     stack: ["VueJS", "Bootstrap 5", "JavaScript", "Mermaid"],
     github: "https://github.com/NOOBIERAM/CPM-manager",
     image: "/images/project/cpm.webp",
@@ -64,15 +71,17 @@ export const projects: ProjectItem[] = [
   {
     id: 8,
     title: "Co-Reservation",
-    description: "Site de réservation de places dans une coopérative.",
+    description: "A seat reservation website for a cooperative.",
+    contribution: "Full-stack development",
     stack: ["VueJS", "Bootstrap 5", "Express", "Sequelize", "MySQL"],
     image: "/images/project/co-reservation.webp",
   },
   {
     id: 9,
     title: "Mon Portfolio",
-    description: "Ce site : portfolio personnel minimaliste au style terminal.",
-    stack: ["React", "Tailwind CSS"],
+    description: "This site: a personal portfolio redesigned with an editorial, Swiss-inspired interface.",
+    contribution: "Design & development",
+    stack: ["React", "Tailwind CSS", "TypeScript"],
     demo: "https://noobieram.github.io",
     image: "/images/project/portfolio.webp",
   },
