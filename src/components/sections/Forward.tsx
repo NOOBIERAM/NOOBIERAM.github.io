@@ -21,7 +21,7 @@ export function Forward() {
             </h2>
           </div>
 
-          <div className="reveal space-y-7 text-[1.0625rem] leading-[1.68] text-ink/80 lg:col-span-5 lg:pt-16"
+          <div className="surface-panel reveal space-y-6 p-6 text-[1.0625rem] leading-[1.68] text-ink/80 sm:p-8 lg:col-span-5 lg:mt-10"
             style={{ "--reveal-delay": "140ms" } as React.CSSProperties}
           >
             <p>

@@ -39,7 +39,7 @@ export function Background() {
           </div>
 
           <div className="reveal mt-14 grid gap-14 lg:grid-cols-12 lg:gap-10">
-            <div className="lg:col-span-8">
+            <div className="surface-panel p-6 sm:p-8 lg:col-span-8">
               <h3 className="eyebrow">Experience</h3>
               <div className="mt-5 border-t border-line">
                 {experiences.map((exp) => (
@@ -107,8 +107,8 @@ export function Background() {
               </div>
             </div>
 
-            <aside className="space-y-12 lg:col-span-4">
-              <div>
+            <aside className="space-y-6 lg:col-span-4">
+              <div className="surface-panel p-6 sm:p-8">
                 <h3 className="eyebrow">Education</h3>
                 <div className="mt-5 border-t border-line">
                   {educationData.map((ed) => (
@@ -125,7 +125,7 @@ export function Background() {
               </div>
 
               {certifications.map((cert) => (
-                <div key={cert.verifyUrl}>
+                <div key={cert.verifyUrl} className="surface-panel p-6 sm:p-8">
                   <h3 className="eyebrow">Certification</h3>
                   <div className="mt-5 border-t border-line pt-5">
                     <img
@@ -158,7 +158,7 @@ export function Background() {
             </aside>
           </div>
 
-          <div className="reveal mt-16 border-t border-line pt-8">
+          <div className="surface-panel reveal mt-10 p-6 sm:p-8">
             <h3 className="eyebrow">Toolkit</h3>
             <div className="mt-5">
               {skills.map((category) => (

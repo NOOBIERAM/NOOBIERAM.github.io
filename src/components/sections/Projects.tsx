@@ -10,7 +10,7 @@ function ProjectRow({ project, index }: { project: ProjectItem; index: number })
   return (
     <article
       ref={ref as React.RefObject<HTMLElement>}
-      className={`project-row grid gap-6 py-10 sm:py-14 lg:grid-cols-12 lg:items-center lg:gap-12 lg:py-16 ${
+      className={`project-row grid gap-6 p-5 sm:p-7 lg:grid-cols-12 lg:items-center lg:gap-12 lg:p-8 ${
         visible ? "is-visible" : ""
       }`}
     >
@@ -104,7 +104,7 @@ export function Projects() {
           </p>
         </div>
 
-        <div className="mt-12 border-b border-line">
+        <div className="mt-12 space-y-6">
           {projects.map((project, index) => (
             <ProjectRow key={project.id} project={project} index={index} />
           ))}

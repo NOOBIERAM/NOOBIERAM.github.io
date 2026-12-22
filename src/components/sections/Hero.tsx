@@ -24,7 +24,7 @@ export function Hero() {
     <section id="accueil" className="relative pt-10 pb-16 sm:pt-16 lg:pt-20 lg:pb-24">
       <div className="container-ed">
         <div
-          className="hero-rise flex flex-wrap items-center justify-between gap-3 text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-muted"
+          className="hero-status hero-rise flex flex-wrap items-center justify-between gap-3 text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-muted"
           style={delay(0)}
         >
           <span>Software Engineer</span>
@@ -39,13 +39,13 @@ export function Hero() {
             Problems Into
           </span>
           <span className="hero-rise block" style={delay(240)}>
-            Simple Software<span className="text-accent">.</span>
+            <span className="hero-accent">Simple Software.</span>
           </span>
         </h1>
 
-        <div className="mt-12 grid gap-8 border-t border-line pt-8 sm:mt-16 md:grid-cols-3 lg:mt-24 lg:gap-14 lg:pt-10">
+        <div className="mt-10 grid gap-4 sm:mt-14 md:grid-cols-3 lg:mt-20 lg:gap-6">
           {COLUMNS.map((column, index) => (
-            <div key={column.label} className="hero-rise" style={delay(360 + index * 90)}>
+            <div key={column.label} className="hero-rise hero-card" style={delay(360 + index * 90)}>
               <h2 className="eyebrow">{column.label}</h2>
               <p className="mt-3 max-w-[19rem] text-[0.9375rem] leading-[1.6] text-ink/85">
                 {column.text}

@@ -10,7 +10,8 @@ export function About() {
       className={`section-space ${visible ? "is-visible" : ""}`}
     >
       <div className="container-ed">
-        <div className="mx-auto max-w-[560px] text-center">
+        <div className="surface-panel mx-auto max-w-[760px] px-6 py-10 text-center sm:px-10 sm:py-14">
+          <div className="mx-auto max-w-[560px]">
           <p className="eyebrow reveal">(02) — Who I Am</p>
 
           <p className="reveal mt-8 text-left text-[1.0625rem] leading-[1.65] text-ink/85 sm:text-lg">
@@ -40,6 +41,7 @@ export function About() {
             <span>ENI Fianarantsoa</span>
             <span className="h-1 w-1 rounded-full bg-line-strong" aria-hidden="true" />
             <span>Full-stack &amp; AI</span>
+          </div>
           </div>
         </div>
       </div>

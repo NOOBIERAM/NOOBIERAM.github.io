@@ -1,6 +1,6 @@
 # Portfolio — Rotsiniaina RAMANANTSOA (RoutsGG)
 
-Portfolio personnel au style éditorial suisse — React 19 + Vite + Tailwind CSS v4.
+Portfolio personnel au style technique et modulaire (grille, cartes, accents teal) — React 19 + Vite + Tailwind CSS v4.
 
 Déployé sur **https://noobieram.github.io** via GitHub Pages (branche `gh-pages`, repo `NOOBIERAM.github.io`).
 
@@ -55,12 +55,15 @@ src/
 
 ## Design system
 
-- Fond : `#F0EFEA`
-- Texte : `#141414` / secondaire `#6B6B6B`
-- Accent : `#FF3C00`
-- Typographie : Inter Tight (Google Fonts), titres très grands, interlignage serré
+- Fond : `#fafafa` avec trame de points subtile
+- Surfaces : `#ffffff` (panneaux et cartes arrondis)
+- Texte : `#171717` / secondaire `#737373`
+- Accent : `#0f766e` / `#14b8a6` (palette teal héritée du design existant)
+- Bordures : `#e5e5e5`
+- Typographie : Space Grotesk (titres), Inter (texte), JetBrains Mono (labels techniques)
 - Sections : Hero, Who I Am (surlignage animé au scroll), collage photo avec parallaxe,
-  Manifeste, Always Pushing Forward, Expérience & Toolkit, Selected Work, Contact Footer
+  Manifeste (panneau sombre), Always Pushing Forward, Expérience & Toolkit, Selected Work,
+  Contact Footer teal
 - Respect de `prefers-reduced-motion` et navigation clavier complète
 
 ## Licence

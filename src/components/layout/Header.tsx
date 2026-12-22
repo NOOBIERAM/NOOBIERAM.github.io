@@ -50,7 +50,7 @@ export function Header() {
       <div className="container-ed flex h-[4.5rem] items-center justify-between">
         <a
           href="#accueil"
-          className="text-[0.95rem] font-semibold tracking-[-0.03em] text-ink transition-colors hover:text-accent"
+          className="font-display text-[1rem] font-semibold tracking-[-0.03em] text-ink transition-colors hover:text-accent"
           aria-label="RoutsGG — back to top"
         >
           RoutsGG<span className="align-super text-[0.55em]">®</span>
@@ -73,7 +73,7 @@ export function Header() {
         <div className="flex items-center gap-3">
           <a
             href="#contact"
-            className="hidden items-center gap-1.5 text-[0.8125rem] font-medium text-ink transition-colors hover:text-accent sm:inline-flex"
+            className="nav-cta hidden items-center gap-1.5 text-[0.8125rem] font-medium sm:inline-flex"
           >
             Let&apos;s talk
             <ArrowUpRight size={15} aria-hidden="true" />

@@ -15,7 +15,7 @@ export function Contact() {
     <footer
       id="contact"
       ref={ref as React.RefObject<HTMLElement>}
-      className={`bg-accent text-white ${visible ? "is-visible" : ""}`}
+      className={`contact-footer bg-accent text-white ${visible ? "is-visible" : ""}`}
     >
       <div className="container-ed py-16 sm:py-20 lg:py-28">
         <div className="reveal flex flex-wrap items-center justify-between gap-3 text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-white/85">
