@@ -4,7 +4,7 @@ export const experiences: ExperienceItem[] = [
   {
     company: "Altiora Prest",
     role: "",
-    period: "Avril – Déc 2026",
+    period: "Août – Déc 2026",
     description: "",
     stack: ["Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "pgvector", "Redis", "arq", "Docker", "Microservice", "Gemini API", "pytest", "ruff", "coverage"],
     status: "current",
