@@ -47,7 +47,7 @@ export const experiences: ExperienceItem[] = [
   {
     company: "Computer Store Fianarantsoa",
     role: "Stagiaire développeur FullStack",
-    period: "Sep – Nov 2023",
+    period: "Sept – Nov 2023",
     description:
       "Développement d'un outil de gestion des stocks de matériel informatique. Conception de l'architecture et réalisation de rapports journaliers des stocks.",
     stack: ["VueJs", "Bootstrap", "ExpressJs", "MySQL", "Sequelize"],
@@ -56,7 +56,7 @@ export const experiences: ExperienceItem[] = [
   {
     company: "Natik Corporation",
     role: "Développeur FullStack",
-    period: "Déc 2022 – Mai 2023",
+    period: "Juin 2023 - Août 2023",
     description:
       "Conception et développement d'un outil de gestion des ventes. Développement des fonctionnalités et création d'interfaces interactives.",
     stack: ["Vue", "Bootstrap", "ExpressJs", "MySQL", "Sequelize"],
