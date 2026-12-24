@@ -23,7 +23,7 @@ export function Experience() {
               return (
                 <article key={`${exp.company}-${exp.role}`} className="relative">
                   <span
-                    className={`absolute -left-6.25 top-1.5 h-3 w-3 rounded-full border-2 border-bg bg-accent ${
+                    className={`absolute -left-[30px] top-1.5 h-3 w-3 rounded-full border-2 border-bg bg-accent ${
                       current ? "ring-4 ring-accent/15" : ""
                     }`}
                     aria-hidden="true"
@@ -110,7 +110,7 @@ export function Experience() {
             {educationData.map((ed) => (
                 <article key={ed.degree} className="relative">
                 <span
-                  className="absolute -left-6.25 top-1.5 h-3 w-3 rounded-full bg-accent border-2 border-bg"
+                  className="absolute -left-[30px] top-1.5 h-3 w-3 rounded-full bg-accent border-2 border-bg"
                   aria-hidden="true"
                 />
                 <div className={ed.highlight ? "rounded-sm border-l-3 border-accent bg-accent/10 px-3 py-2" : ""}>

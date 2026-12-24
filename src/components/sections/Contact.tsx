@@ -84,27 +84,27 @@ export function Contact() {
                       <Github size={12} className="shrink-0 text-accent" />
                       <span className="font-bold text-accent">GitHub:</span>
                       <a href={profile.github} target="_blank" rel="noreferrer" className="truncate text-text hover:text-accent transition-colors">
-                        github.com/NOOBIERAM
+                        {profile.github.replace(/^https?:\/\/(www\.)?/, "")}
                       </a>
                     </p>
                     <p className="flex items-center gap-2 truncate">
                       <Linkedin size={12} className="shrink-0 text-accent" />
                       <span className="font-bold text-accent">LinkedIn:</span>
                       <a href={profile.linkedin} target="_blank" rel="noreferrer" className="truncate text-text hover:text-accent transition-colors">
-                        linkedin.com/in/noobieram
+                        {profile.linkedin.replace(/^https?:\/\/(www\.)?/, "")}
                       </a>
                     </p>
                     <p className="flex items-center gap-2 truncate">
                       <Globe size={12} className="shrink-0 text-accent" />
                       <span className="font-bold text-accent">Site:</span>
                       <a href={profile.site} target="_blank" rel="noreferrer" className="text-text hover:text-accent transition-colors">
-                        noobieram.github.io
+                        {profile.site.replace(/^https?:\/\/(www\.)?/, "")}
                       </a>
                     </p>
                     <p className="flex items-center gap-2">
                       <MapPin size={12} className="shrink-0 text-accent" />
                       <span className="font-bold text-accent">Lieu:</span>
-                      <span className="text-text">Antananarivo, MG</span>
+                      <span className="text-text">{profile.location}</span>
                     </p>
                   </div>
                 </div>
@@ -119,7 +119,7 @@ export function Contact() {
               </div>
               <div className="flex items-center gap-2 font-mono text-xs text-text-muted mt-1 sm:mt-0">
                 <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
-                <span>RoutGG</span>
+                <span>RoutsGG</span>
                 <span className="text-text-muted/50">— scan</span>
               </div>
               <div className="relative p-2">
@@ -141,7 +141,7 @@ export function Contact() {
                 />
                 <img
                   src="/qrcode.png"
-                  alt="QR code RoutGG — scannez pour voir mes contacts"
+                  alt="QR code RoutsGG — scannez pour voir mes contacts"
                   width={180}
                   height={180}
                   loading="lazy"

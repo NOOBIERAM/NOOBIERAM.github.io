@@ -38,11 +38,6 @@ function countNodes(nodes: SkillNode[]): number {
   return c;
 }
 
-function isMonoLogo(url?: string) {
-  if (!url) return false;
-  return url.includes("/ios") || url.includes("glyph-neue") || url.includes("prisma-orm") || url.includes("sequelize") || url.includes("nextjs");
-}
-
 function TechIcon({ logo, size = "h-4 w-4" }: { logo?: string; size?: string }) {
   if (!logo) return null;
   return (
@@ -53,7 +48,8 @@ function TechIcon({ logo, size = "h-4 w-4" }: { logo?: string; size?: string }) 
         width={16}
         height={16}
         loading="lazy"
-        className={`h-full w-full object-contain ${isMonoLogo(logo) ? "invert brightness-0 [html.light_&]:invert-0 [html.light_&]:brightness-100" : ""}`}
+        decoding="async"
+        className="h-full w-full object-contain"
         onError={(e) => {
           const wrap = (e.target as HTMLImageElement).parentElement;
           if (wrap) wrap.style.display = "none";
@@ -64,10 +60,9 @@ function TechIcon({ logo, size = "h-4 w-4" }: { logo?: string; size?: string }) 
 }
 
 function SkillPill({ node, small }: { node: SkillNode; small?: boolean }) {
-  const mono = isMonoLogo(node.logo);
   return (
     <span
-      className={`inline-flex items-center gap-1.5  px-2.5 py-1 text-xs font-medium text-text-muted transition-colors hover:border-accent/30 hover:text-text ${small ? "text-[11px] px-2 py-0.5" : ""}`}
+      className={`inline-flex items-center gap-1.5 rounded-lg border border-border bg-bg px-2.5 py-1 text-xs font-medium text-text-muted transition-colors hover:border-accent/30 hover:text-text ${small ? "text-[11px] px-2 py-0.5" : ""}`}
     >
       {node.logo ? (
         <span className={`${small ? "h-5 w-5" : "h-6 w-6"} shrink-0 flex items-center justify-center`}>
@@ -77,7 +72,8 @@ function SkillPill({ node, small }: { node: SkillNode; small?: boolean }) {
             width={small ? 14 : 16}
             height={small ? 14 : 16}
             loading="lazy"
-            className={`${small ? "h-3.5 w-3.5" : "h-4 w-4"} object-contain ${mono ? "invert brightness-0 [html.light_&]:invert-0 [html.light_&]:brightness-100" : ""}`}
+            decoding="async"
+            className={`${small ? "h-3.5 w-3.5" : "h-4 w-4"} object-contain`}
             onError={(e) => {
               const img = e.target as HTMLImageElement;
               img.style.display = "none";
@@ -132,7 +128,8 @@ function BranchCard({ node }: { node: SkillNode }) {
                 width={28}
                 height={28}
                 loading="lazy"
-                className={`h-7 w-7 object-contain ${isMonoLogo(node.logo) ? "invert brightness-0 [html.light_&]:invert-0 [html.light_&]:brightness-100" : ""}`}
+                decoding="async"
+                className="h-7 w-7 object-contain"
                 onError={(e) => ((e.target as HTMLImageElement).style.display = "none")}
               />
             ) : (
@@ -251,7 +248,8 @@ export function Skills() {
                               width={14}
                               height={14}
                               loading="lazy"
-                              className={`h-3.5 w-3.5 object-contain ${isMonoLogo(item.logo) ? "invert brightness-0 [html.light_&]:invert-0 [html.light_&]:brightness-100" : ""}`}
+                              decoding="async"
+                              className="h-3.5 w-3.5 object-contain"
                               onError={(e) => {
                                 const img = e.target as HTMLImageElement;
                                 img.style.display = "none";

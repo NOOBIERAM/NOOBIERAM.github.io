@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from "react";
-import { TYPING_TEXT } from "../data/keyboard";
+import { CHAR_TO_CODES, TYPING_TEXT } from "../data/keyboard";
 
 type Phase = "typing" | "pause" | "enter" | "output" | "done";
 
@@ -9,16 +9,6 @@ export type TypingState = {
   activeCodes: string[];
   showOutput: boolean;
   isDone: boolean;
-};
-
-const CHAR_TO_CODES: Record<string, string[]> = {
-  ".": ["Period", "ShiftLeft"],
-  "/": ["Slash", "ShiftLeft"],
-  s: ["KeyS"],
-  t: ["KeyT"],
-  a: ["KeyA"],
-  r: ["KeyR"],
-  h: ["KeyH"],
 };
 
 export function useTypingSequence(onComplete: () => void): TypingState & { skip: () => void } {

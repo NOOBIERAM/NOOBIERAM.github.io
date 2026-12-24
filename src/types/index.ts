@@ -17,8 +17,8 @@ export type Profile = {
   whatsapp: string;
   whatsappLabel: string;
   site: string;
+  location: string;
   cv: string;
-  cvOld: string;
 };
 
 export type EducationItem = {

@@ -36,29 +36,27 @@ export function ScrollTop() {
   if (!visible) return null;
 
   const goTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
-  const showQR = visible && !inContact;
 
   return (
     <div
       className=" fixed bottom-6 right-6 z-30 flex flex-col items-end gap-3"
       style={{ marginBottom: "env(safe-area-inset-bottom)" }}
     >
-      <div
-        className={`hidden lg:block transition-all duration-300 ${showQR ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-2 scale-95 pointer-events-none"}`}
-        aria-hidden={!showQR}
-      >
-        <div className="relative rounded-xl border border-border bg-white p-1.5 shadow-sm">
-          <img
-            src="/qrcode.png"
-            alt="QR code — scanner pour voir mes contacts"
-            width={96}
-            height={96}
-            loading="lazy"
-            decoding="async"
-            className="h-20 w-20 sm:h-24 sm:w-24 object-contain rounded-lg"
-          />
+      {!inContact && (
+        <div className="hidden lg:block transition-all duration-300">
+          <div className="relative rounded-xl border border-border bg-white p-1.5 shadow-sm">
+            <img
+              src="/qrcode.png"
+              alt="QR code — scanner pour voir mes contacts"
+              width={96}
+              height={96}
+              loading="lazy"
+              decoding="async"
+              className="h-20 w-20 sm:h-24 sm:w-24 object-contain rounded-lg"
+            />
+          </div>
         </div>
-      </div>
+      )}
 
       <div className="flex items-center gap-2 self-center">
         <a
@@ -74,7 +72,6 @@ export function ScrollTop() {
         </a>
         <button
           onClick={goTop}
-          onMouseEnter={goTop}
           aria-label="Remonter en haut"
           className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-bg-second text-text-muted hover:text-accent hover:border-accent/30 shadow-lg transition-all focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
         >

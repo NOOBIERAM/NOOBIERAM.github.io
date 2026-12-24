@@ -82,13 +82,26 @@ export const AZERTY_ROWS: KeyDef[][] = [
 
 // Mapping caractère tapé -> codes de touches à illuminer
 export const CHAR_TO_CODES: Record<string, string[]> = {
+  " ": ["Space"],
+  ":": ["Slash"],
   ".": ["Period", "ShiftLeft"], // ; + Shift
   "/": ["Slash", "ShiftLeft"], // : + Shift
+  a: ["KeyA"],
+  b: ["KeyB"],
+  c: ["KeyC"],
+  e: ["KeyE"],
+  g: ["KeyG"],
+  h: ["KeyH"],
+  i: ["KeyI"],
+  l: ["KeyL"],
+  m: ["KeyM"],
+  n: ["KeyN"],
+  o: ["KeyO"],
+  p: ["KeyP"],
+  r: ["KeyR"],
   s: ["KeyS"],
   t: ["KeyT"],
-  a: ["KeyA"],
-  r: ["KeyR"],
-  h: ["KeyH"],
+  u: ["KeyU"],
   "⏎": ["Enter"],
 };
 

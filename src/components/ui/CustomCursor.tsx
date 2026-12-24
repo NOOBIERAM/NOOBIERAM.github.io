@@ -32,7 +32,7 @@ export function CustomCursor() {
       mouseX = e.clientX;
       mouseY = e.clientY;
       setDotPos({ x: mouseX, y: mouseY });
-      if (!visible) setVisible(true);
+      setVisible(true);
     };
     const onEnter = () => setVisible(true);
     const onLeave = () => setVisible(false);
@@ -65,7 +65,7 @@ export function CustomCursor() {
       window.removeEventListener("mouseover", onOver);
       document.documentElement.classList.remove("custom-cursor-enabled");
     };
-  }, [visible]);
+  }, []);
 
   return (
     <>

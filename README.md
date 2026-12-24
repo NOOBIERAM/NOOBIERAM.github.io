@@ -6,7 +6,7 @@ Déployé sur **https://noobieram.github.io** via GitHub Pages (branche `gh-page
 
 ## Stack
 
-- Vite 7+, React 19, TypeScript 5.8 (strict)
+- Vite 8, React 19, TypeScript 5.8 (strict)
 - Tailwind CSS v4 via `@tailwindcss/vite` (`@theme`, pas de `tailwind.config.js`)
 - `lucide-react` pour les icônes
 - Animations CSS-only (IntersectionObserver, transforms)
@@ -52,9 +52,9 @@ src/
 ├─ components/layout  → Header, Footer, ScrollTop
 ├─ components/splash  → SplashScreen, Keyboard, KeyboardKey, TerminalLine
 ├─ components/sections → Hero, About, Experience, Skills, Projects, Certifications, Contact
-├─ components/ui      → SectionTitle, Badge, Modal, ThemeToggle
+├─ components/ui      → SectionTitle, Badge, Modal, Background, CustomCursor
 ├─ data/              → profile, education, experiences, skills, projects, certifications, keyboard, qualities
-├─ hooks/             → useTypingSequence, useTheme, useScrollSpy, useLockBodyScroll, useReveal
+├─ hooks/             → useTypingSequence, useScrollSpy, useLockBodyScroll, useReveal
 ├─ types/             → index.ts
 ├─ styles/index.css   → @import "tailwindcss" + @theme
 ├─ App.tsx
@@ -63,19 +63,20 @@ src/
 
 ## Splash Screen
 
-Le splash occupe 100dvh, tape `./start.sh` en ~3.5-4.5s avec jitter ±40ms, illuminations synchronisées des touches AZERTY (dont Shift+; pour `.` et Shift+: pour `/`), touche Entrée 250ms, ligne `> booting portfolio…`, puis fondu 400ms. Skip par bouton, clic overlay ou `Échap`. Respecte `prefers-reduced-motion`. Hook `useTypingSequence` dédié, timers nettoyés.
+Le splash occupe 100dvh, tape `curl https://noobieram.github.io` en ~3.5-4.5s avec jitter ±40ms, illuminations synchronisées des touches AZERTY (dont Shift+; pour `.` et Shift+: pour `/`), touche Entrée 250ms, ligne `> booting portfolio…`, puis fondu 400ms. Skip par bouton, clic overlay ou `Échap`. Respecte `prefers-reduced-motion`. Hook `useTypingSequence` dédié, timers nettoyés.
 
 ## Thème
 
-Dark par défaut, light toggle en header. Persistance `localStorage`, respect `prefers-color-scheme`. Couleurs définies dans `@theme`:
+Thème clair unique, tokens définis dans `@theme` (`src/styles/index.css`):
 
 ```
 --color-accent: #14b8a6
---color-bg: #0a0a0a
---color-bg-second: #141414
---color-border: #262626
---color-text: #ededed
---color-text-muted: #8a8a8a
+--color-bg: #fafafa
+--color-bg-second: #ffffff
+--color-border: #e5e5e5
+--color-text: #171717
+--color-text-muted: #737373
+--color-terminal: #ffffff
 ```
 
 ## Accessibilité
@@ -90,4 +91,4 @@ Mobile-first, `dvh`/`svh`, `env(safe-area-inset-*)`, aucune duplication desktop/
 
 ## Licence
 
-© 2025 RoutsGG — NOOBIERAM
+© 2026 RoutsGG — NOOBIERAM

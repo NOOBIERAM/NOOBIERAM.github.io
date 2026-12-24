@@ -6,7 +6,7 @@ type Props = {
   isEnter?: boolean;
 };
 
-export function KeyboardKey({ label, width = 1, active, isEnter }: Props) {
+export function KeyboardKey({ label, code, width = 1, active, isEnter }: Props) {
   const flexGrow = width;
   const activeStyle = active
     ? isEnter
@@ -16,7 +16,7 @@ export function KeyboardKey({ label, width = 1, active, isEnter }: Props) {
 
   return (
     <div
-      data-code={label}
+      data-code={code}
       className={`flex items-center justify-center rounded-md border text-[clamp(9px,1.5vw,13px)] font-mono font-medium select-none transition-all duration-150
         ${activeStyle}
         h-[clamp(26px,5.2vw,42px)] min-w-[clamp(18px,4.5vw,44px)] px-1`}

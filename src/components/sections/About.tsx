@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Shapes, Leaf, Lightbulb, CircleFadingArrowUp, Puzzle, Boxes, Smartphone, Brain, Folder, GitBranch } from "lucide-react";
 import { SectionTitle } from "../ui/SectionTitle";
 import { qualities } from "../../data/qualities";
+import { profile } from "../../data/profile";
 import { useReveal } from "../../hooks/useReveal";
 
 function formatTime(d: Date) {
@@ -87,7 +88,7 @@ export function About() {
           <div className="p-5 sm:p-7">
             {/* zsh powerlevel10k prompt */}
             <div className="mb-4 font-mono text-xs select-none">
-              <div className="flex flex-wrap items-stretch overflow-hidden rounded-md  border-white/10 [html.light_&]:border-border max-w-full">
+              <div className="flex flex-wrap items-stretch overflow-hidden rounded-md border border-border max-w-full">
                 <div className="flex items-center gap-1.5 bg-[#264464] px-2.5 py-1.5 text-white">
                   <span className="hidden sm:inline">rotsi@routsgg</span>
                   <span className="sm:hidden">rotsi</span>
@@ -127,8 +128,8 @@ export function About() {
             </div>
             <div className="max-w-2xl space-y-4 font-sans text-sm leading-relaxed text-text-muted">
               <p className="text-base leading-relaxed text-text">
-                <span className="font-semibold text-accent">Rotsiniaina RAMANANTSOA</span> —
-                développeur fullstack web &amp; mobile, basé à Fianarantsoa.
+                <span className="font-semibold text-accent">{profile.fullName}</span> —
+                développeur fullstack web &amp; mobile, basé à {profile.location.replace(", MG", "")}.
               </p>
               <p>
                 J&apos;aime partir d&apos;une idée encore floue et la faire devenir un produit
@@ -161,7 +162,7 @@ export function About() {
                   return (
                     <div
                       key={q.label}
-                      className={`group relative flex min-w-[118px] sm:min-w-[136px] flex-col items-center gap-2  px-4 py-4 sm:px-5 sm:py-5 text-center  transition-all duration-300 will-change-transform hover:z-20 hover:scale-[1.06] hover:!rotate-0 hover:!translate-y-0 hover:!translate-x-0  [html.light_&]:!border-border ${i === 0 ? "border-accent/50 [html.light_&]:!border-accent/50" : "border-white/10"} ${scattered[i % scattered.length]}`}
+                      className={`group relative flex min-w-[118px] sm:min-w-[136px] flex-col items-center gap-2 rounded-lg border bg-bg-second px-4 py-4 sm:px-5 sm:py-5 text-center transition-all duration-300 will-change-transform hover:z-20 hover:scale-[1.06] hover:!rotate-0 hover:!translate-y-0 hover:!translate-x-0 ${i === 0 ? "border-accent/50" : "border-border"} ${scattered[i % scattered.length]}`}
                     >
                       <Icon size={18} className="text-accent transition-transform duration-300 group-hover:scale-110" />
                       <span className="text-xs font-medium leading-tight text-text">{q.label}</span>
@@ -180,7 +181,7 @@ export function About() {
               <span className="rounded-sm border border-accent/20 bg-terminal px-1.5 py-1 text-text-muted hidden sm:inline">1:experience</span>
               <span className="rounded-sm border border-accent/20 bg-terminal px-1.5 py-1 text-text-muted hidden lg:inline">2:skills</span>
             </span>
-            <span className="hidden sm:inline text-text-muted/70 truncate">routs@routsgg • tmux • </span>
+            <span className="hidden sm:inline text-text-muted/70 truncate">routs@routsgg • tmux</span>
             <span className="flex items-center gap-2 shrink-0">
               <span className="hidden md:inline text-text-muted/60">utf-8</span>
               <span className="rounded bg-accent px-1.5 py-0.5 font-bold text-terminal">100%</span>

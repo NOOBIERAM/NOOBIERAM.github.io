@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { useScrollSpy } from "../../hooks/useScrollSpy";
+import { useLockBodyScroll } from "../../hooks/useLockBodyScroll";
 
 const NAV = [
   { id: "accueil", label: "Accueil" },
@@ -33,11 +34,22 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useLockBodyScroll(open);
+
   useEffect(() => {
-    if (open) document.body.style.overflow = "hidden";
-    else document.body.style.overflow = "";
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    const media = window.matchMedia("(min-width: 768px)");
+    const onChange = () => {
+      if (media.matches) setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    media.addEventListener("change", onChange);
     return () => {
-      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+      media.removeEventListener("change", onChange);
     };
   }, [open]);
 
@@ -64,6 +76,7 @@ export function Header() {
             <a
               key={item.id}
               href={`#${item.id}`}
+              aria-current={active === item.id ? "location" : undefined}
               className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-accent ${
                 active === item.id ? "bg-bg-second text-text border border-border" : "text-text-muted hover:text-text"
               }`}
@@ -78,6 +91,7 @@ export function Header() {
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
             aria-expanded={open}
+            aria-controls="mobile-nav"
             className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-bg-second text-text-muted hover:text-text md:hidden focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
           >
             {open ? <X size={18} /> : <Menu size={18} />}
@@ -88,7 +102,7 @@ export function Header() {
       {/* Mobile menu */}
       {open && (
         <div className="md:hidden border-t border-border bg-bg">
-          <nav className="flex flex-col px-4 py-4 gap-1" aria-label="Navigation mobile">
+          <nav id="mobile-nav" className="flex flex-col px-4 py-4 gap-1" aria-label="Navigation mobile">
             {NAV.map((item) => (
               <a
                 key={item.id}

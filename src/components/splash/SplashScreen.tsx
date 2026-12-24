@@ -50,6 +50,17 @@ export function SplashScreen({ onFinish }: Props) {
           chargement du portfolio…
         </p>
       </div>
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          skip();
+        }}
+        className="absolute bottom-6 right-4 sm:right-6 rounded-lg border border-border bg-bg-second px-3 py-1.5 font-mono text-xs text-text-muted transition-colors hover:border-accent/30 hover:text-accent focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
+        style={{ marginBottom: "env(safe-area-inset-bottom)" }}
+      >
+        Passer <span className="hidden sm:inline">(Échap)</span>
+      </button>
     </div>
   );
 }

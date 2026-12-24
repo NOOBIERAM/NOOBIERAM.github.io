@@ -95,7 +95,7 @@ export function Hero() {
               }}
             />
             <div className="absolute -bottom-2 -right-2 z-20 rounded-lg border border-border bg-bg-second px-3 py-1.5 font-mono text-xs text-text-muted shadow">
-              <span className="text-accent">●</span> Antananarivo, MG
+              <span className="text-accent">●</span> {profile.location}
             </div>
           </div>
         </div>

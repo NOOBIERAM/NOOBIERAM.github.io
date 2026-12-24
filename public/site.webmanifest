@@ -1,8 +1,8 @@
 {
-  "name": "Rotsiniaina RAMANANTSOA — Portfolio",
+  "name": "Rotsiniaina RAMANANTSOA — Développeur d'application",
   "short_name": "RoutsGG",
   "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }],
-  "theme_color": "#0a0a0a",
-  "background_color": "#0a0a0a",
+  "theme_color": "#fafafa",
+  "background_color": "#fafafa",
   "display": "standalone"
 }

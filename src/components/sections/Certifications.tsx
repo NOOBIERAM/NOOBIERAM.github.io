@@ -7,6 +7,7 @@ export function Certifications() {
   const { ref, visible } = useReveal();
   return (
     <section
+      id="certifications"
       ref={ref as React.RefObject<HTMLElement>}
       className={`mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-20 sm:py-24 transition-all duration-700 ${
         visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
@@ -25,6 +26,7 @@ export function Certifications() {
               width={260}
               height={180}
               loading="lazy"
+              decoding="async"
               className="h-auto w-full sm:w-[260px] rounded-lg border border-border object-cover bg-bg"
               onError={(e) => ((e.target as HTMLImageElement).style.display = "none")}
             />
@@ -33,7 +35,9 @@ export function Certifications() {
                 <Award size={14} /> {c.issuer} — {c.date}
               </div>
               <h3 className="mt-2 text-base font-semibold text-text">{c.title}</h3>
-              <p className="mt-1 text-sm text-text-muted">Certification intermédiaire validée sur HackerRank.</p>
+              <p className="mt-1 text-sm text-text-muted">
+                Certification {c.title} validée sur {c.issuer}.
+              </p>
               <a
                 href={c.verifyUrl}
                 target="_blank"
