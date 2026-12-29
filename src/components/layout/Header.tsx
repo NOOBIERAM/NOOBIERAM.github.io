@@ -1,3 +1,4 @@
+import { useLanguage, type Language } from "../../useLanguage";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useScrollSpy } from "../../hooks/useScrollSpy";
@@ -5,12 +6,15 @@ import { useScrollSpy } from "../../hooks/useScrollSpy";
 const NAV = [
   { id: "about", label: "About" },
   { id: "work", label: "Work" },
+  { id: "background", label: "Background" },
+  { id: "skills", label: "Skills" },
   { id: "contact", label: "Contact" },
 ] as const;
 
 const NAV_IDS = NAV.map((n) => n.id);
 
 export function Header() {
+  const { language, setLanguage, t } = useLanguage();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const active = useScrollSpy([...NAV_IDS]);
@@ -51,12 +55,12 @@ export function Header() {
         <a
           href="#accueil"
           className="font-display text-[1rem] font-semibold tracking-[-0.03em] text-ink transition-colors hover:text-accent"
-          aria-label="RoutsGG — back to top"
+          aria-label={t("RoutsGG — back to top")}
         >
           RoutsGG<span className="align-super text-[0.55em]">®</span>
         </a>
 
-        <nav className="hidden items-center gap-9 md:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-9 md:flex" aria-label={t("Main navigation")}>
           {NAV.map((item) => (
             <a
               key={item.id}
@@ -65,23 +69,37 @@ export function Header() {
               aria-current={active === item.id ? "true" : undefined}
               className="nav-link text-[0.8125rem] font-medium tracking-[-0.01em]"
             >
-              {item.label}
+              {t(item.label)}
             </a>
           ))}
         </nav>
 
         <div className="flex items-center gap-3">
+          <div role="group" aria-label={language === "fr" ? "Langue" : "Language"} className="inline-flex items-center rounded-full border border-line p-0.5">
+            {(["fr", "en"] as Language[]).map((option) => (
+              <button
+                key={option}
+                type="button"
+                lang={option}
+                aria-pressed={language === option}
+                onClick={() => setLanguage(option)}
+                className={`cursor-pointer rounded-full px-2.5 py-1.5 text-[0.6875rem] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-accent ${language === option ? "bg-ink text-bg" : "text-muted hover:text-ink"}`}
+              >
+                {option.toUpperCase()}
+              </button>
+            ))}
+          </div>
           <a
             href="#contact"
-            className="nav-cta hidden items-center gap-1.5 text-[0.8125rem] font-medium sm:inline-flex"
+            className="nav-cta hidden items-center gap-1.5 text-[0.8125rem] font-medium lg:inline-flex"
           >
-            Let&apos;s talk
+            {t("Let's talk")}
             <ArrowUpRight size={15} aria-hidden="true" />
           </a>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            aria-label={open ? "Close menu" : "Open menu"}
+            aria-label={t(open ? "Close menu" : "Open menu")}
             aria-expanded={open}
             aria-controls="mobile-nav"
             className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-ink md:hidden"
@@ -93,7 +111,7 @@ export function Header() {
 
       {open && (
         <div id="mobile-nav" className="border-t border-line bg-bg md:hidden">
-          <nav className="container-ed flex flex-col py-5" aria-label="Mobile navigation">
+          <nav className="container-ed flex flex-col py-5" aria-label={t("Mobile navigation")}>
             {NAV.map((item) => (
               <a
                 key={item.id}
@@ -103,7 +121,7 @@ export function Header() {
                   active === item.id ? "text-accent" : "text-ink"
                 }`}
               >
-                {item.label}
+                {t(item.label)}
                 <ArrowUpRight size={18} aria-hidden="true" />
               </a>
             ))}
@@ -112,7 +130,7 @@ export function Header() {
               onClick={() => setOpen(false)}
               className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-ink"
             >
-              Let&apos;s talk <ArrowUpRight size={15} aria-hidden="true" />
+              {t("Let's talk")} <ArrowUpRight size={15} aria-hidden="true" />
             </a>
           </nav>
         </div>

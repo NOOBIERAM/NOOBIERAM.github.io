@@ -1,12 +1,12 @@
 import type { QualityItem } from "../types";
 
 export const qualities: QualityItem[] = [
-  { label: "Créatif", icon: "Shapes" },
-  { label: "Autonome", icon: "Leaf" },
-  { label: "Résolveur de problèmes", icon: "Lightbulb" },
-  { label: "Progressif", icon: "CircleFadingArrowUp" },
-  { label: "Code propre", icon: "Puzzle" },
-  { label: "POO", icon: "Boxes" },
+  { label: "Creative", icon: "Shapes" },
+  { label: "Autonomous", icon: "Leaf" },
+  { label: "Problem solver", icon: "Lightbulb" },
+  { label: "Progressive", icon: "CircleFadingArrowUp" },
+  { label: "Clean code", icon: "Puzzle" },
+  { label: "OOP", icon: "Boxes" },
   { label: "Mobile first", icon: "Smartphone" },
-  { label: "Analytique", icon: "Brain" },
+  { label: "Analytical", icon: "Brain" },
 ];

@@ -1,6 +1,6 @@
+import { useLanguage } from "../../useLanguage";
 import type { CSSProperties } from "react";
 import { useReveal } from "../../hooks/useReveal";
-import { useParallax } from "../../hooks/useParallax";
 
 const IMAGES = [
   {
@@ -62,8 +62,8 @@ const IMAGES = [
 ];
 
 export function Collage() {
+  const { t } = useLanguage();
   const { ref, visible } = useReveal();
-  const parallaxRef = useParallax<HTMLDivElement>();
 
   return (
     <section
@@ -73,36 +73,30 @@ export function Collage() {
     >
       <div className="container-ed">
         <div className="reveal relative z-30">
-          <p className="eyebrow">(03) — Behind the Code</p>
-          <h2 className="section-title mt-4 max-w-[1100px]">
-            The Person
-            <br />
-            Behind the Work
-          </h2>
+          <p className="eyebrow">{t("(05) — Behind the Code")}</p>
+          <h2 className="section-title mt-4 max-w-[1100px]">{t("The Person")}<br />{t("Behind the Work")}</h2>
         </div>
 
         <div
-          ref={parallaxRef}
-          className="collage-stage reveal relative"
+          className="gallery-grid reveal"
           style={{ "--reveal-delay": "120ms" } as CSSProperties}
         >
           {IMAGES.map((image, index) => (
             <figure
               key={image.src}
-              className={`collage-float ${image.className}`}
-              data-parallax={image.speed}
+              className="gallery-item"
               style={{ "--reveal-delay": `${120 + index * 45}ms` } as CSSProperties}
             >
               <div className="collage-card h-full w-full">
                 <img
                   src={image.src}
-                  alt={image.alt}
+                  alt={t(image.alt)}
                   width={640}
                   height={480}
                   loading="lazy"
                   decoding="async"
                 />
-                <figcaption className="collage-caption">{image.caption}</figcaption>
+                <figcaption className="collage-caption">{t(image.caption)}</figcaption>
               </div>
             </figure>
           ))}

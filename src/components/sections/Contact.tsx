@@ -1,3 +1,4 @@
+import { useLanguage } from "../../useLanguage";
 import { ArrowDown, ArrowUp, ArrowUpRight, Github, Linkedin, MessageCircle } from "lucide-react";
 import { profile } from "../../data/profile";
 import { useReveal } from "../../hooks/useReveal";
@@ -9,6 +10,7 @@ const SOCIALS = [
 ];
 
 export function Contact() {
+  const { language, t } = useLanguage();
   const { ref, visible } = useReveal();
 
   return (
@@ -19,23 +21,15 @@ export function Contact() {
     >
       <div className="container-ed py-16 sm:py-20 lg:py-28">
         <div className="reveal flex flex-wrap items-center justify-between gap-3 text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-white/85">
-          <span>(08) — Contact</span>
+          <span>{t("(08) — Contact")}</span>
           <span>Rotsiniaina Ramanantsoa</span>
         </div>
 
-        <h2 className="footer-title reveal mt-10 sm:mt-14">
-          Let&apos;s Create
-          <br />
-          Something
-          <br />
-          That Lasts.
-        </h2>
+        <h2 className="footer-title reveal mt-10 sm:mt-14">{t("Let’s talk about your next project.")}</h2>
 
         <div className="reveal mt-16 grid gap-10 border-t border-white/35 pt-8 sm:grid-cols-3 lg:mt-24 lg:gap-14">
           <div>
-            <h3 className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-white/80">
-              Contact me
-            </h3>
+            <h3 className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-white/80">{t("Contact me")}</h3>
             <div className="mt-4 space-y-2 text-[0.9375rem]">
               <a
                 href={`mailto:${profile.email}`}
@@ -55,30 +49,20 @@ export function Contact() {
               </p>
             </div>
             <a
-              href={profile.cv}
+              href={language === "en" ? "/Resume_Rotsiniaina_EN.pdf" : profile.cv}
               download
               className="mt-5 inline-flex items-center gap-2 text-[0.8125rem] font-medium text-white transition-colors hover:text-ink"
             >
-              <ArrowDown size={14} aria-hidden="true" />
-              Download CV
-            </a>
+              <ArrowDown size={14} aria-hidden="true" />{t("Download Resume")}</a>
           </div>
 
           <div>
-            <h3 className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-white/80">
-              Available for
-            </h3>
-            <p className="mt-4 text-[0.9375rem] leading-[1.7]">
-              Freelance &amp; contract work.
-              <br />
-              Remote, worldwide.
-            </p>
+            <h3 className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-white/80">{t("Available for")}</h3>
+            <p className="mt-4 text-[0.9375rem] leading-[1.7]">{t("Freelance & contract work.")}<br />{t("Remote, worldwide.")}</p>
           </div>
 
           <div>
-            <h3 className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-white/80">
-              Follow me
-            </h3>
+            <h3 className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-white/80">{t("Follow me")}</h3>
             <div className="mt-4 flex items-center gap-3">
               {SOCIALS.map(({ label, href, Icon }) => (
                 <a
@@ -93,9 +77,7 @@ export function Contact() {
                 </a>
               ))}
             </div>
-            <p className="mt-4 text-sm text-white/85">
-              Let&apos;s build something useful, together.
-              <ArrowUpRight size={14} className="ml-1 inline-block" aria-hidden="true" />
+            <p className="mt-4 text-sm text-white/85">{t("Let's build something useful, together.")}<ArrowUpRight size={14} className="ml-1 inline-block" aria-hidden="true" />
             </p>
           </div>
         </div>
@@ -105,9 +87,7 @@ export function Contact() {
           <a
             href="#accueil"
             className="inline-flex w-fit items-center gap-1.5 font-medium text-white transition-colors hover:text-ink"
-          >
-            Back to top
-            <ArrowUp size={14} aria-hidden="true" />
+          >{t("Back to top")}<ArrowUp size={14} aria-hidden="true" />
           </a>
         </div>
       </div>
