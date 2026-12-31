@@ -21,8 +21,8 @@ export function Contact() {
     >
       <div className="container-ed py-16 sm:py-20 lg:py-28">
         <div className="reveal flex flex-wrap items-center justify-between gap-3 text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-white/85">
-          <span>{t("(08) — Contact")}</span>
-          <span>Rotsiniaina Ramanantsoa</span>
+          <span className="uppercase">{t("(08) — Contact")}</span>
+          <span className="normal-case">{profile.fullName}</span>
         </div>
 
         <h2 className="footer-title reveal mt-10 sm:mt-14">{t("Let’s talk about your next project.")}</h2>
@@ -83,7 +83,7 @@ export function Contact() {
         </div>
 
         <div className="mt-16 flex flex-col gap-4 border-t border-white/35 pt-6 text-xs text-white/85 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 Rotsiniaina Ramanantsoa.</p>
+          <p>© 2026 {profile.fullName}.</p>
           <a
             href="#accueil"
             className="inline-flex w-fit items-center gap-1.5 font-medium text-white transition-colors hover:text-ink"

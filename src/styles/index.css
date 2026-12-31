@@ -2028,17 +2028,17 @@ html:has(.contact-footer:hover) .custom-cursor-ring.is-hover {
 }
 .hero-cutout {
   z-index: 1;
-  width: min(52cqw, 43rem, calc(88cqh * 1050 / 1243));
+  width: min(52cqw, 43rem, calc(88cqh * 693 / 660));
   height: auto;
-  aspect-ratio: 1050 / 1243;
+  aspect-ratio: 693 / 660;
 }
 .hero-name-mask {
   position: absolute;
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  -webkit-mask: url("/images/routs.webp") center bottom / min(52cqw, 43rem, calc(88cqh * 1050 / 1243)) auto no-repeat;
-  mask: url("/images/routs.webp") center bottom / min(52cqw, 43rem, calc(88cqh * 1050 / 1243)) auto no-repeat;
+  -webkit-mask: url("/images/routs.webp") center bottom / min(52cqw, 43rem, calc(88cqh * 693 / 660)) auto no-repeat;
+  mask: url("/images/routs.webp") center bottom / min(52cqw, 43rem, calc(88cqh * 693 / 660)) auto no-repeat;
 }
 .hero-name-mask .hero-name-outline {
   color: transparent;
@@ -2048,12 +2048,12 @@ html:has(.contact-footer:hover) .custom-cursor-ring.is-hover {
 }
 @media (max-width: 700px) {
   .hero-cutout {
-    width: min(76cqw, calc(67cqh * 1050 / 1243));
+    width: min(76cqw, calc(67cqh * 693 / 660));
     height: auto;
   }
   .hero-name-mask {
-    -webkit-mask-size: min(76cqw, calc(67cqh * 1050 / 1243)) auto;
-    mask-size: min(76cqw, calc(67cqh * 1050 / 1243)) auto;
+    -webkit-mask-size: min(76cqw, calc(67cqh * 693 / 660)) auto;
+    mask-size: min(76cqw, calc(67cqh * 693 / 660)) auto;
   }
 }
 
@@ -2143,5 +2143,26 @@ html:has(.contact-footer:hover) .custom-cursor-ring.is-hover {
   line-height: 1.55;
 }
 #background .eyebrow, .toolkit-heading .eyebrow {
+  color: var(--color-accent);
+}
+
+.project-domains {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .45rem 1rem;
+  list-style: none;
+  padding: 1rem 0;
+  margin: 1.5rem 0 2rem;
+  border-block: 1px solid var(--color-line-strong);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2vw, 1.65rem);
+  font-weight: 600;
+  letter-spacing: -.035em;
+}
+.project-domains li + li::before {
+  content: "·";
+  margin-right: 1rem;
   color: var(--color-accent);
 }

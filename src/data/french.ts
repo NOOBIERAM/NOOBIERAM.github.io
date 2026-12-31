@@ -1,4 +1,6 @@
 export const french: Record<string, string> = {
+  "System Design": "Conception de systèmes",
+  "Software Architecture": "Architecture logicielle",
   "About": "À propos",
   "Work": "Projets",
   "Contact": "Contact",
@@ -143,6 +145,8 @@ export const french: Record<string, string> = {
   "Next project": "Projet suivant",
   "View all projects": "Voir toutes mes réalisations",
   "Back to projects": "Retour aux projets",
+  "All": "Tout",
+  "Project disciplines": "Domaines des projets",
   "All projects": "Toutes mes réalisations",
   "(02) — Personal profile": "(02) — Profil personnel",
   "Project collection": "Collection de projets",

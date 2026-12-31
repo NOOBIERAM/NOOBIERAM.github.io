@@ -19,6 +19,11 @@ export function AllProjects() {
           </div>
           <span className="showcase-count">{String(allProjects.length).padStart(2, "0")} ↗</span>
         </div>
+        <ul className="project-domains" aria-label={t("Project disciplines")}>
+          {["Backend", "Frontend", "System Design", "Software Architecture", "AI"].map((domain) => (
+            <li key={domain}>{t(domain)}</li>
+          ))}
+        </ul>
         <div className="project-windows">
           {allProjects.map((project, index) => <ProjectWindow key={project.id} project={project} index={index} showStack />)}
         </div>

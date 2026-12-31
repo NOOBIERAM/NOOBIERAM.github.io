@@ -24,7 +24,7 @@ export function Hero() {
             {t("I build useful, reliable digital products from A to Z, with a focus on clear design and thoughtful engineering.")}
           </p>
           <div className="hero-cutout" aria-hidden="true">
-            <img src="/images/routs.webp" alt="" width={1050} height={1243} fetchPriority="high" />
+            <img src="/images/routs.webp" alt="" width={693} height={660} fetchPriority="high" />
           </div>
           <h1 className="editorial-name">
             <span>Rotsiniaina</span>
