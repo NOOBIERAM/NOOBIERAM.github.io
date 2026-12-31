@@ -31,7 +31,7 @@ export const experiences: ExperienceItem[] = [
     role: "Full-Stack Developer",
     period: "Aug – Nov 2025",
     description:
-      "Development of a secure messaging platform for ENI students and staff. Designed interfaces and APIs, and integrated search and data management.",
+      "Development of a secure messaging platform for ENI staff. Designed interfaces and APIs, and integrated search and data management.",
     stack: ["React", "FastAPI", "ElasticSearch", "SQLAlchemy", "PostgreSQL"],
     status: "done",
   },
